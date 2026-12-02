@@ -59,7 +59,7 @@ export function Landing() {
             <div>
               <Link to={DEMO_LINK} className="inline-flex items-center gap-2 rounded-full bg-raised px-4 py-1.5 text-sm text-frost transition-colors hover:bg-edge">
                 <span className="size-1.5 rounded-full bg-mint" aria-hidden />
-                Live on QoreChain testnet. Read the demo agent's trail
+                Live on QoreChain testnet<span className="hidden sm:inline">. Read the demo agent's trail</span>
                 <ArrowRight className="size-3.5" aria-hidden />
               </Link>
             </div>

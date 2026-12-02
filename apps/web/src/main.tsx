@@ -4,10 +4,12 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import { Toaster } from "sonner";
 
 import { Landing } from "./pages/Landing";
+import { NotFound } from "./pages/NotFound";
 import "./styles.css";
 
 const router = createBrowserRouter([
   { path: "/", element: <Landing /> },
+  { path: "*", element: <NotFound /> },
   {
     path: "/console",
     lazy: async () => ({ Component: (await import("./pages/ConsoleLayout")).ConsoleLayout }),

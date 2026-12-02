@@ -12,14 +12,19 @@ Blackbox keeps the reasoning private and the history public:
 
 Records harvested today stay unreadable after Q-Day, and no classical key alone can forge or rewrite the trail.
 
-Category: **Encrypted Apps**. Live app: https://blackbox-qorechain.netlify.app · Demo video: _link on the project page_
+Category: **Encrypted Apps** · Live app: **https://blackbox-qorechain.netlify.app** · Demo video: _link on the project page_
+
+![The Blackbox console reading the demo agent's trail on testnet](docs/console.png)
+
+**Try it in 30 seconds:** open the live app. The window under the headline reads the demo agent's real trail from `qorechain-diana` and decrypts it in your browser with the public demo auditor key. Press **Rewrite a record** to flip one byte of a stored record and watch the console catch it. **Audit the demo agent** opens the same trail in the full console, where you can filter, step through the hash chain and export a JSON audit report.
 
 ## Testnet addresses (qorechain-diana)
 
 | Role | Address |
 | --- | --- |
 | Demo treasury agent (records and anchors decisions) | `qor1f5vrtzd2ggzyuz88x2y2gqek0pr5cp3g4qlqfx` |
-| Demo auditor (KEM key registered, recipient card published) | `qor1zn8tlyt0wwdhl9u7f56e2lwd89vzh72etn9r69` |
+| Compliance auditor (KEM key registered, recipient card published) | `qor1zn8tlyt0wwdhl9u7f56e2lwd89vzh72etn9r69` |
+| Public demo auditor (key = the published BIP-39 test phrase, so anyone can open what is sealed to it) | `qor19rl4cm2hmr8afy4kldpxz3fka4jguq0agt672h` |
 | Team QoreX wallet (funded the agent, receives the agent's invoice payments) | `qor1y5mfkswhfm9xpvt53kn2qmykr4nv52wkt9cf44` |
 
 ## How it works
@@ -46,6 +51,15 @@ The auditor flow in the console:
 2. **Fund it from QoreX**: a `MsgSend` signed by QoreX through `window.qorex.native.signAndBroadcast` (hybrid ML-DSA-87).
 3. **Register keys**: ML-DSA-87 with proof of possession (`ensurePqcRegistered`), `MsgRegisterKEMKey` for ML-KEM-1024, and a recipient card signed with both keys. The Netlify function only accepts a card that `resolveRecipient` verifies against the keys on chain.
 4. **Open a trail**: paste an agent address and read every decision you were sealed to.
+
+## Features
+
+- **Live, decrypting landing page.** The hero is the product: it lists the agent's anchors from the chain, fetches the sealed records and opens them in the browser.
+- **Auditor console.** Trail view with integrity summary, status filters (verified, sealed, problems), action column, record detail with the chain of custody, previous and next navigation, shareable deep links (`/console?agent=…&seq=…`) and a one-click tamper simulation.
+- **Audit report export.** The verified trail as a JSON evidence file (`blackbox-audit-report` v1) with every record, status, envelope hash and anchor transaction.
+- **Auditor keyring.** Create or import a phrase, fund it from QoreX (hybrid `MsgSend` through `window.qorex.native.signAndBroadcast`), register ML-DSA-87 and ML-KEM-1024 keys and publish a recipient card, with live on-chain status.
+- **Integrate page.** Install steps, the one-call recorder API and the CLI.
+- **Recipient-scoped access, visible on chain.** Decisions 0–2 of the demo trail were sealed before the public demo auditor existed, so the console shows them as sealed for that key while still verifying their place in the hash chain.
 
 ## Repository
 
