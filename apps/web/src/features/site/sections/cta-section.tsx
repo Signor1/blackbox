@@ -38,7 +38,6 @@ export function CtaSection() {
           }`}
           onMouseMove={handleMouseMove}
         >
-          {/* Spotlight effect */}
           <div 
             className="absolute inset-0 opacity-10 pointer-events-none transition-opacity duration-300"
             style={{
@@ -48,7 +47,6 @@ export function CtaSection() {
           
           <div className="relative z-10 px-8 lg:px-16 py-16 lg:py-24">
             <div className="flex flex-col lg:flex-row items-center justify-between gap-12">
-              {/* Left content */}
               <div className="flex-1">
                 <h2 className="text-6xl md:text-7xl lg:text-[72px] font-display tracking-tight mb-8 leading-[0.95]">
                   Give your agent
@@ -81,7 +79,6 @@ export function CtaSection() {
                 </p>
               </div>
 
-              {/* Right image */}
               <div className="hidden lg:flex items-end justify-center w-[600px] h-[650px] -mr-16">
                 <img
                   src="/media/bridge.webp"
@@ -92,7 +89,6 @@ export function CtaSection() {
             </div>
           </div>
 
-          {/* Decorative corner */}
           <div className="absolute top-0 right-0 w-32 h-32 border-b border-l border-frost/10" />
           <div className="absolute bottom-0 left-0 w-32 h-32 border-t border-r border-frost/10" />
         </div>

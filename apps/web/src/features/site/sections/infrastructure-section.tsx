@@ -37,10 +37,8 @@ export function InfrastructureSection({ height, anchors }: { height: number | nu
 
   return (
     <section id="network" ref={sectionRef} className="relative py-32 lg:py-40 overflow-hidden">
-        {/* Background accent — retiré, remplacé par l'image sphère */}
       
       <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
-        {/* Header */}
         <div className="mb-20">
           <span className={`inline-flex items-center gap-4 text-sm font-mono text-muted mb-8 transition-all duration-700 ${
             isVisible ? "opacity-100" : "opacity-0"
@@ -50,7 +48,6 @@ export function InfrastructureSection({ height, anchors }: { height: number | nu
           </span>
           
           <div className="grid lg:grid-cols-[auto_1fr] gap-8 lg:gap-16 items-stretch">
-            {/* Image globe — colonne gauche, pleine hauteur */}
             <div className={`w-48 lg:w-72 xl:w-80 shrink-0 transition-all duration-1000 ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}>
@@ -61,7 +58,6 @@ export function InfrastructureSection({ height, anchors }: { height: number | nu
               />
             </div>
 
-            {/* Titre + description empilés */}
             <div className="flex flex-col justify-center">
               <h2 className={`text-6xl md:text-7xl lg:text-[128px] font-display tracking-tight leading-[0.9] transition-all duration-1000 ${
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
@@ -80,15 +76,11 @@ export function InfrastructureSection({ height, anchors }: { height: number | nu
           </div>
         </div>
 
-        {/* Main content grid */}
         <div className="grid lg:grid-cols-3 gap-6">
-          {/* Large stat card */}
           <div className={`lg:col-span-2 relative p-8 lg:p-12 border border-frost/10 bg-frost/[0.02] overflow-hidden transition-all duration-700 ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}>
-            {/* Animated dots background with connecting lines */}
             <div className="absolute inset-0 opacity-70">
-              {/* SVG for connecting lines */}
               <svg
                 className="absolute inset-0 w-full h-full"
                 style={{ pointerEvents: "none" }}
@@ -129,7 +121,6 @@ export function InfrastructureSection({ height, anchors }: { height: number | nu
                 })}
               </svg>
 
-              {/* Dots */}
               {[...Array(20)].map((_, i) => (
                 <div
                   key={i}
@@ -154,7 +145,6 @@ export function InfrastructureSection({ height, anchors }: { height: number | nu
             </div>
           </div>
 
-          {/* Stacked stat cards */}
           <div className="flex flex-col gap-6">
             <div className={`p-8 border border-frost/10 bg-frost/[0.02] transition-all duration-700 delay-100 ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
@@ -172,7 +162,6 @@ export function InfrastructureSection({ height, anchors }: { height: number | nu
           </div>
         </div>
 
-        {/* Region list */}
         <div className={`mt-12 grid grid-cols-2 lg:grid-cols-4 gap-4 transition-all duration-1000 delay-300 ${
           isVisible ? "opacity-100" : "opacity-0"
         }`}>

@@ -28,7 +28,7 @@ const securityFeatures = [
   },
 ];
 
-const certifications = ["FIPS 203 · ML-KEM", "FIPS 204 · ML-DSA", "SHA-256", "Apache-2.0"];
+const standards = ["FIPS 203 · ML-KEM", "FIPS 204 · ML-DSA", "SHA-256", "Apache-2.0"];
 
 export function SecuritySection() {
   const [isVisible, setIsVisible] = useState(false);
@@ -56,10 +56,8 @@ export function SecuritySection() {
 
   return (
     <section id="security" ref={sectionRef} className="relative py-32 lg:py-40 overflow-hidden">
-      {/* Background accent removed */}
       
       <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
-        {/* Header */}
         <div className="mb-20">
           <span className={`inline-flex items-center gap-4 text-sm font-mono text-muted mb-8 transition-all duration-700 ${
             isVisible ? "opacity-100" : "opacity-0"
@@ -68,7 +66,6 @@ export function SecuritySection() {
             Security
           </span>
           
-          {/* Title — full width */}
           <h2 className={`text-6xl md:text-7xl lg:text-[128px] font-display tracking-tight leading-[0.9] mb-12 transition-all duration-1000 ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}>
@@ -77,7 +74,6 @@ export function SecuritySection() {
             <span className="text-muted">proof for everyone.</span>
           </h2>
           
-          {/* Description — below title */}
           <div className={`transition-all duration-1000 delay-100 ${
             isVisible ? "opacity-100" : "opacity-0"
           }`}>
@@ -87,13 +83,10 @@ export function SecuritySection() {
           </div>
         </div>
 
-        {/* Main content */}
         <div className="grid lg:grid-cols-12 gap-6">
-          {/* Large visual card */}
           <div className={`lg:col-span-7 relative p-8 lg:p-12 border border-frost/10 min-h-[400px] overflow-hidden transition-all duration-700 ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}>
-            {/* Dynamic feature image with cross-fade — desktop only */}
             <div className="absolute inset-0 pointer-events-none items-center justify-end hidden lg:flex">
               {securityFeatures.map((feature, index) => (
                 <img
@@ -114,9 +107,8 @@ export function SecuritySection() {
               </div>
             </div>
             
-            {/* Certification badges */}
             <div className="absolute bottom-8 left-8 right-8 flex flex-wrap gap-2">
-              {certifications.map((cert, index) => (
+              {standards.map((cert, index) => (
                 <span
                   key={cert}
                   className={`px-3 py-1 border border-frost/10 text-xs font-mono text-muted transition-all duration-500 ${
@@ -130,7 +122,6 @@ export function SecuritySection() {
             </div>
           </div>
 
-          {/* Feature cards stack */}
           <div className="lg:col-span-5 flex flex-col gap-4">
             {securityFeatures.map((feature, index) => (
               <div

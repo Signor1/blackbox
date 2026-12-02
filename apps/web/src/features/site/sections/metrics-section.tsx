@@ -224,7 +224,6 @@ export function MetricsSection({ height }: { height: number | null }) {
       <GridBackground />
 
       <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12">
-        {/* Header */}
         <div className="grid lg:grid-cols-12 gap-8 mb-20 lg:mb-32">
           <div className="lg:col-span-8 lg:col-start-1">
             <div className="flex items-center gap-4 mb-6">
@@ -247,7 +246,6 @@ export function MetricsSection({ height }: { height: number | null }) {
           </div>
         </div>
 
-        {/* Organic graph image */}
         <div className={`w-full mb-0 transition-all duration-1000 delay-200 ${
           isVisible ? "opacity-100" : "opacity-0"
         }`}>
@@ -259,9 +257,7 @@ export function MetricsSection({ height }: { height: number | null }) {
           />
         </div>
 
-        {/* Metrics grid */}
         <div className="grid lg:grid-cols-3 gap-6">
-          {/* Large metric */}
           <div className={`lg:col-span-1 bg-frost/[0.02] border border-frost/10 p-10 lg:p-14 transition-all duration-700 ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
           }`}>
@@ -275,7 +271,6 @@ export function MetricsSection({ height }: { height: number | null }) {
             <div className="text-sm text-muted font-mono">{metrics[0].sublabel}</div>
           </div>
 
-          {/* Metrics */}
           {metrics.slice(1).map((metric, index) => (
             <div
               key={metric.label}
@@ -305,7 +300,6 @@ export function MetricsSection({ height }: { height: number | null }) {
           ))}
         </div>
 
-        {/* Bottom ticker */}
         <div className={`mt-16 pt-8 border-t border-frost/10 flex flex-wrap items-center gap-x-12 gap-y-4 text-sm font-mono text-muted transition-all duration-1000 delay-500 ${
           isVisible ? "opacity-100" : "opacity-0"
         }`}>

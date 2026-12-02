@@ -34,7 +34,6 @@ export function IntegrationsSection() {
   return (
     <section id="stack" ref={sectionRef} className="relative overflow-hidden">
 
-      {/* Header — centré verticalement sur l'image */}
       <div className="relative z-10 pt-32 lg:pt-40 text-center">
         <span className={`inline-flex items-center gap-4 text-sm font-mono text-muted mb-8 transition-all duration-700 justify-center ${
           isVisible ? "opacity-100" : "opacity-0"
@@ -59,7 +58,6 @@ export function IntegrationsSection() {
         </p>
       </div>
 
-      {/* Full-width image */}
       <div className={`relative left-1/2 -translate-x-1/2 w-screen -mt-16 transition-all duration-1000 delay-200 ${
         isVisible ? "opacity-100" : "opacity-0"
       }`}>
@@ -71,7 +69,6 @@ export function IntegrationsSection() {
         />
       </div>
 
-      {/* Integration grid — remonte sur l'image avec spacing mobile approprié */}
       <div className="relative z-10 mt-0 lg:-mt-24 max-w-[1400px] mx-auto px-6 lg:px-12">
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mb-16">
           {integrations.map((integration, index) => (
@@ -99,7 +96,6 @@ export function IntegrationsSection() {
                 setMousePos(null);
               }}
             >
-              {/* Cursor-following halo */}
               {hoveredIndex === index && mousePos && (
                 <span
                   aria-hidden="true"
@@ -109,7 +105,6 @@ export function IntegrationsSection() {
                   }}
                 />
               )}
-              {/* Category tag */}
               <span className={`absolute top-3 right-3 text-[10px] font-mono px-2 py-0.5 transition-colors ${
                 hoveredIndex === index
                   ? "bg-mint text-mint-ink"
@@ -118,7 +113,6 @@ export function IntegrationsSection() {
                 {integration.category}
               </span>
 
-              {/* Logo */}
               <div className={`w-10 h-10 mb-6 flex items-center justify-center transition-colors ${
                 hoveredIndex === index ? "text-mint" : "text-frost/60"
               }`}>
@@ -127,7 +121,6 @@ export function IntegrationsSection() {
 
               <span className="font-medium block">{integration.name}</span>
 
-              {/* Animated underline */}
               <div className="absolute bottom-0 left-0 right-0 h-px bg-frost/20 overflow-hidden">
                 <div className={`h-full bg-mint transition-all duration-500 ${
                   hoveredIndex === index ? "w-full" : "w-0"
@@ -137,7 +130,6 @@ export function IntegrationsSection() {
           ))}
         </div>
 
-        {/* Bottom stats row */}
         <div className={`flex flex-wrap items-center justify-between gap-8 pt-12 border-t border-frost/10 transition-all duration-1000 delay-500 pb-32 lg:pb-40 ${
           isVisible ? "opacity-100" : "opacity-0"
         }`}>

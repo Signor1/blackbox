@@ -71,7 +71,6 @@ export function PricingSection() {
   return (
     <section id="pricing" ref={sectionRef} className="relative py-32 lg:py-40">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
-        {/* Header - Dramatic offset */}
         <div className="grid lg:grid-cols-12 gap-8 mb-20">
           <div className="lg:col-span-7">
             <span className="inline-flex items-center gap-3 text-sm font-mono text-muted mb-8">
@@ -91,7 +90,6 @@ export function PricingSection() {
           </div>
           
           <div className="lg:col-span-5 relative p-0 h-96 lg:h-auto">
-            {/* Whale image */}
             <div className={`absolute inset-0 pointer-events-none transition-all duration-1000 delay-100 ${
               isVisible ? "opacity-100" : "opacity-0"
             }`}>
@@ -105,7 +103,6 @@ export function PricingSection() {
           </div>
         </div>
 
-        {/* Pricing cards - Horizontal layout with overlap */}
         <div className="relative">
           <div className="grid lg:grid-cols-3 gap-4 lg:gap-0">
             {plans.map((plan, index) => (
@@ -118,7 +115,6 @@ export function PricingSection() {
                 } ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"}`}
                 style={{ transitionDelay: `${index * 100}ms` }}
               >
-                {/* Popular badge */}
                 {plan.highlight && (
                   <div className="absolute -top-4 left-8 right-8 flex justify-center">
                     <span className="inline-flex items-center gap-2 px-4 py-2 bg-mint text-mint-ink text-xs font-mono uppercase tracking-widest">
@@ -129,7 +125,6 @@ export function PricingSection() {
                 )}
 
                 <div className="p-8 lg:p-10">
-                  {/* Plan header */}
                   <div className="mb-8 pb-8 border-b border-frost/10">
                     <span className="font-mono text-xs text-muted">
                       {String(index + 1).padStart(2, "0")}
@@ -138,7 +133,6 @@ export function PricingSection() {
                     <p className="text-sm text-muted mt-2">{plan.description}</p>
                   </div>
 
-                  {/* Price */}
                   <div className="mb-8">
                     {plan.price.monthly !== null ? (
                       <div className="flex items-baseline gap-2">
@@ -157,7 +151,6 @@ export function PricingSection() {
                     )}
                   </div>
 
-                  {/* Features */}
                   <ul className="space-y-3 mb-10">
                     {plan.features.map((feature) => (
                       <li key={feature} className="flex items-start gap-3">
@@ -167,7 +160,6 @@ export function PricingSection() {
                     ))}
                   </ul>
 
-                  {/* CTA */}
                   {(() => {
                     const className = `w-full py-4 flex items-center justify-center gap-2 text-sm font-medium transition-all group ${
                       plan.highlight ? "bg-mint text-mint-ink hover:bg-[#6ff5c2]" : "border border-frost/20 text-frost hover:border-frost hover:bg-frost/5"
@@ -190,7 +182,6 @@ export function PricingSection() {
           </div>
         </div>
 
-        {/* Bottom note with icons */}
         <div className={`mt-20 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8 pt-12 border-t border-frost/10 transition-all duration-1000 delay-500 ${
           isVisible ? "opacity-100" : "opacity-0"
         }`}>

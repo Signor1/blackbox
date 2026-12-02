@@ -9,7 +9,6 @@ const features = [
   },
 ];
 
-// Floating dot particles visualization
 function ParticleVisualization() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const frameRef = useRef(0);
@@ -40,7 +39,6 @@ function ParticleVisualization() {
     };
     canvas.addEventListener("mousemove", handleMouseMove);
 
-    // Generate stable particle positions
     const COUNT = 70;
     const particles = Array.from({ length: COUNT }, (_, i) => {
       const seed = i * 1.618;
@@ -110,7 +108,6 @@ function ParticleVisualization() {
 
 export function FeaturesSection() {
   const [isVisible, setIsVisible] = useState(false);
-  const [activeFeature, setActiveFeature] = useState(0);
   const sectionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -132,7 +129,6 @@ export function FeaturesSection() {
       className="relative py-24 lg:py-32 overflow-hidden"
     >
       <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
-        {/* Header - Full width with diagonal layout */}
         <div className="relative mb-24 lg:mb-32">
           <div className="grid lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-7">
@@ -160,16 +156,12 @@ export function FeaturesSection() {
           </div>
         </div>
 
-        {/* Bento Grid Layout */}
         <div className="grid lg:grid-cols-12 gap-4 lg:gap-6">
-          {/* Large feature card */}
           <div 
             className={`lg:col-span-12 relative bg-ink border border-frost/10 min-h-[500px] overflow-hidden group transition-all duration-700 flex ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
             }`}
-            onMouseEnter={() => setActiveFeature(0)}
           >
-            {/* Left: text content */}
             <div className="relative flex-1 p-8 lg:p-12 bg-ink">
               <ParticleVisualization />
               <div className="relative z-10">
@@ -187,7 +179,6 @@ export function FeaturesSection() {
               </div>
             </div>
 
-            {/* Right: mirrored image, full height */}
             <div className="hidden lg:block relative w-[42%] shrink-0 overflow-hidden">
               <img
                 src="/media/features.webp"
@@ -196,7 +187,6 @@ export function FeaturesSection() {
                 className="absolute inset-0 w-full h-full object-cover object-center"
                 style={{ transform: "scaleX(-1)" }}
               />
-              {/* Fade left edge into black */}
               <div className="absolute inset-0 bg-gradient-to-r from-ink via-transparent to-transparent" />
             </div>
           </div>

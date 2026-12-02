@@ -54,9 +54,7 @@ export function HowItWorksSection() {
       <div className="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full bg-frost/[0.02] blur-[100px] pointer-events-none" />
 
       <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12">
-        {/* Header — titre + image cerisier */}
         <div className="relative mb-0 lg:mb-0 grid lg:grid-cols-2 gap-4 lg:gap-12 items-end">
-          {/* Titre colonne gauche */}
           <div className="overflow-hidden pb-0 lg:pb-32">
             <div className={`transition-all duration-1000 ${isVisible ? "translate-x-0 opacity-100" : "-translate-x-12 opacity-0"}`}>
               <span className="inline-flex items-center gap-3 text-sm font-mono text-frost/40 mb-8">
@@ -74,7 +72,6 @@ export function HowItWorksSection() {
             </h2>
           </div>
 
-          {/* Image cerisier — se colle en bas sur les blocs */}
           <div className={`relative h-[320px] lg:h-[640px] overflow-hidden transition-all duration-1000 delay-200 ${
             isVisible ? "opacity-100" : "opacity-0"
           }`}>
@@ -84,12 +81,10 @@ export function HowItWorksSection() {
               aria-hidden="true"
               className="absolute bottom-0 left-0 w-full h-full object-contain object-bottom"
             />
-            {/* Fade sur le bord gauche */}
             <div className="absolute inset-0 bg-gradient-to-r from-[#0b1019] via-transparent to-transparent pointer-events-none" />
           </div>
         </div>
 
-        {/* Horizontal Steps Layout */}
         <div className="grid lg:grid-cols-3 gap-4">
           {steps.map((step, index) => (
             <button
@@ -102,7 +97,6 @@ export function HowItWorksSection() {
                   : "bg-ink border-frost/25 hover:border-frost/50"
               }`}
             >
-              {/* Step number with animated line */}
               <div className="flex items-center gap-4 mb-8">
                 <span className={`text-4xl font-display transition-colors duration-300 ${
                   activeStep === index ? "text-[#45F0AE]" : "text-frost/20"
@@ -116,7 +110,6 @@ export function HowItWorksSection() {
                 </div>
               </div>
 
-              {/* Title */}
               <h3 className="text-3xl lg:text-4xl font-display mb-2">
                 {step.title}
               </h3>
@@ -124,14 +117,12 @@ export function HowItWorksSection() {
                 {step.subtitle}
               </span>
 
-              {/* Description */}
               <p className={`text-frost/60 leading-relaxed transition-opacity duration-300 ${
                 activeStep === index ? "opacity-100" : "opacity-60"
               }`}>
                 {step.description}
               </p>
 
-              {/* Active indicator */}
               <div className={`absolute bottom-0 left-0 right-0 h-1 bg-[#45F0AE] transition-transform duration-500 origin-left ${
                 activeStep === index ? "scale-x-100" : "scale-x-0"
               }`} />
@@ -139,7 +130,6 @@ export function HowItWorksSection() {
           ))}
         </div>
 
-        {/* Code Preview - Large terminal */}
         
       </div>
     </section>

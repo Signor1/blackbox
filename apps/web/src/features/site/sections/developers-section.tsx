@@ -27,7 +27,6 @@ export function DevelopersSection() {
   return (
     <section id="developers" ref={sectionRef} className="relative py-24 lg:py-32 overflow-hidden">
 
-      {/* Image — absolute, bottom-right, behind all content */}
       <div
         className={`absolute bottom-0 right-0 w-[55%] h-[85%] pointer-events-none transition-all duration-1000 delay-300 ${
           isVisible ? "opacity-100" : "opacity-0"
@@ -39,15 +38,11 @@ export function DevelopersSection() {
           aria-hidden="true"
           className="w-full h-full object-cover object-left-top"
         />
-        {/* Fade left edge */}
         <div className="absolute inset-0 bg-gradient-to-r from-midnight via-midnight/60 to-transparent" />
-        {/* Fade top edge */}
         <div className="absolute inset-0 bg-gradient-to-b from-midnight via-transparent to-transparent" />
       </div>
 
-      {/* All text content sits on top */}
       <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12">
-        {/* Header — Full width */}
         <div
           className={`mb-16 transition-all duration-700 ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
@@ -64,7 +59,6 @@ export function DevelopersSection() {
           </h2>
         </div>
 
-        {/* Description + Features — left half only */}
         <div
           className={`lg:max-w-[50%] transition-all duration-700 delay-100 ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
