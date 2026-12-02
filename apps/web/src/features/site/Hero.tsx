@@ -46,7 +46,7 @@ export function Hero({ height, anchors }: { height: number | null; anchors: Anch
         ))}
       </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-[1400px] px-6 pb-40 pt-36 lg:px-12">
+      <div className="relative z-10 mx-auto w-full max-w-[1400px] px-6 pb-10 pt-32 lg:px-12 lg:pb-40 lg:pt-36">
         <div className="lg:max-w-[62%]">
           <span className={`inline-flex items-center gap-3 font-mono text-sm text-frost/60 transition-all duration-700 ${visible ? "opacity-100" : "translate-y-4 opacity-0"}`}>
             <span className="h-px w-8 bg-frost/30" />
@@ -78,8 +78,8 @@ export function Hero({ height, anchors }: { height: number | null; anchors: Anch
         </div>
       </div>
 
-      <div className={`absolute inset-x-0 bottom-12 z-10 px-6 transition-all delay-500 duration-700 lg:px-12 ${visible ? "opacity-100" : "opacity-0"}`}>
-        <dl className="mx-auto flex max-w-[1400px] flex-wrap items-start gap-x-16 gap-y-6">
+      <div className={`relative z-10 px-6 pb-12 transition-all delay-500 duration-700 lg:absolute lg:inset-x-0 lg:bottom-12 lg:px-12 lg:pb-0 ${visible ? "opacity-100" : "opacity-0"}`}>
+        <dl className="mx-auto grid max-w-[1400px] grid-cols-2 gap-x-10 gap-y-6 sm:flex sm:flex-wrap sm:items-start sm:gap-x-16">
           {stats.map((stat) => (
             <div key={stat.label} className="flex flex-col gap-2">
               <dd className="font-display text-3xl tabular-nums lg:text-4xl">{stat.value}</dd>
