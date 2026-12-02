@@ -12,10 +12,12 @@ export const MAX_ENVELOPE_CHARS = 256 * 1024;
 const MAX_CARD_CHARS = 16 * 1024;
 const ADDRESS_PATTERN = /^qor1[02-9ac-hj-np-z]{38,58}$/;
 
+const PUBLIC_READ = { "access-control-allow-origin": "*" };
+
 const json = (status: number, body: unknown) =>
-  new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
+  new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", ...PUBLIC_READ } });
 const text = (body: string) =>
-  new Response(body, { status: 200, headers: { "content-type": "text/plain", "cache-control": "public, max-age=31536000, immutable" } });
+  new Response(body, { status: 200, headers: { "content-type": "text/plain", "cache-control": "public, max-age=31536000, immutable", ...PUBLIC_READ } });
 const fail = (status: number, message: string) => json(status, { error: message });
 
 export async function handleEnvelope(req: Request, hash: string, store: KeyValueStore): Promise<Response> {
@@ -46,7 +48,7 @@ export async function handleCard(req: Request, address: string, store: KeyValueS
 
   if (req.method === "GET") {
     const stored = await store.get(address);
-    return stored ? new Response(stored, { headers: { "content-type": "application/json" } }) : fail(404, "No recipient card for this address");
+    return stored ? new Response(stored, { headers: { "content-type": "application/json", ...PUBLIC_READ } }) : fail(404, "No recipient card for this address");
   }
   if (req.method !== "PUT") return fail(405, "Use GET or PUT");
 

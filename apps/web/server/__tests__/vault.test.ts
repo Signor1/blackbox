@@ -26,6 +26,7 @@ describe("handleEnvelope", () => {
     const res = await handleEnvelope(get(), sealed.hash, store);
     expect(res.status).toBe(200);
     expect(await res.text()).toBe(sealed.text);
+    expect(res.headers.get("access-control-allow-origin")).toBe("*");
   });
 
   it("refuses an envelope under the wrong hash", async () => {

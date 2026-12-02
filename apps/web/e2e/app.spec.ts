@@ -7,12 +7,17 @@ test.beforeEach(async ({ page }) => {
   await mockNetwork(page);
 });
 
-test("landing explains the product and shows the live tape", async ({ page }) => {
+test("landing opens the live trail with the public demo key and catches a rewrite", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Every agent decision, on the record.");
-  await expect(page.getByText(/sealed [0-9a-f]{14}/).first()).toBeVisible();
+  await expect(page.getByText("Intact", { exact: true })).toBeVisible();
+  await expect(page.getByRole("table").getByText("Verified")).toHaveCount(2);
+  await page.getByRole("button", { name: "Rewrite a record" }).click();
+  await expect(page.getByRole("table").getByText("Tampered")).toBeVisible();
+  await page.getByRole("button", { name: "Restore" }).click();
+  await expect(page.getByText("Intact", { exact: true })).toBeVisible();
   await page.getByRole("link", { name: "Audit the demo agent" }).first().click();
-  await expect(page).toHaveURL(/\/console\?auditor=demo/);
+  await expect(page).toHaveURL(/\/console\?agent=qor1[a-z0-9]+&auditor=demo/);
 });
 
 test("without a keyring the trail is verified against the chain but stays sealed", async ({ page }) => {
@@ -21,7 +26,7 @@ test("without a keyring the trail is verified against the chain but stays sealed
   await page.getByRole("button", { name: "Open trail" }).click();
   await expect(page).toHaveURL(new RegExp(`agent=${agent.address}`));
   await expect(page.getByText("Sealed", { exact: true }).first()).toBeVisible();
-  await expect(page.getByText("Intact")).toBeVisible();
+  await expect(page.getByText("Intact", { exact: true })).toBeVisible();
   await expect(page.getByText("Pay the hosting invoice")).toHaveCount(0);
 });
 
@@ -33,7 +38,7 @@ test("an auditor keyring decrypts the trail and catches a rewritten record", asy
 
   const table = page.getByRole("table");
   await expect(table.getByText("Verified")).toHaveCount(2);
-  await expect(page.getByText("Intact")).toBeVisible();
+  await expect(page.getByText("Intact", { exact: true })).toBeVisible();
   await expect(page.getByText("below the 5 QOR reserve")).toBeVisible();
 
   await table.getByRole("button", { name: "Pay the hosting invoice of 0.25 QOR" }).click();

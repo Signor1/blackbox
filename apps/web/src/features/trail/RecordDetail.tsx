@@ -5,7 +5,7 @@ import { motion } from "motion/react";
 import { Hash } from "../../components/Hash";
 import { StatusPill } from "../../components/StatusPill";
 import { explorerTx } from "../../lib/config";
-import { formatTime } from "../../lib/format";
+import { describeInput, formatTime } from "../../lib/format";
 import { STATUS_META } from "./status";
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
@@ -58,11 +58,14 @@ export function RecordDetail({ entry, onPrevious, onNext }: { entry: TrailEntry;
             </Field>
             <Field label="Decided at">{formatTime(record.at)}</Field>
             {record.model && <Field label="Policy">{record.model}</Field>}
-            {Object.entries(record.inputs).map(([key, value]) => (
-              <Field key={key} label={key}>
-                <span className="font-mono text-[13px]">{String(value)}</span>
-              </Field>
-            ))}
+            {Object.entries(record.inputs).map(([key, raw]) => {
+              const input = describeInput(key, raw);
+              return (
+                <Field key={key} label={input.label}>
+                  <span className={input.mono ? "font-mono text-[13px]" : "tabular-nums"}>{input.value}</span>
+                </Field>
+              );
+            })}
           </dl>
         </>
       )}

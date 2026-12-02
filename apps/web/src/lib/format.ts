@@ -13,3 +13,12 @@ export function formatTime(iso: string) {
 }
 
 export const errorMessage = (err: unknown) => (err instanceof Error ? err.message : String(err));
+
+export function describeInput(key: string, value: string | number | boolean): { label: string; value: string; mono: boolean } {
+  const isUqor = /Uqor$/.test(key);
+  const words = key.replace(/Uqor$/, "").replace(/([a-z])([A-Z])/g, "$1 $2").toLowerCase();
+  const label = words.charAt(0).toUpperCase() + words.slice(1);
+  if (isUqor && /^\d+$/.test(String(value))) return { label, value: formatQor(BigInt(String(value))), mono: false };
+  const text = String(value);
+  return { label, value: text, mono: /^(qor1|0x)/.test(text) };
+}
