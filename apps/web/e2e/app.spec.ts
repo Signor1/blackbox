@@ -25,7 +25,7 @@ test("without a keyring the trail is verified against the chain but stays sealed
   await page.getByLabel("Agent address").fill(agent.address);
   await page.getByRole("button", { name: "Open trail" }).click();
   await expect(page).toHaveURL(new RegExp(`agent=${agent.address}`));
-  await expect(page.getByText("Sealed", { exact: true }).first()).toBeVisible();
+  await expect(page.getByRole("tab", { name: "Sealed 2" })).toBeVisible();
   await expect(page.getByText("Intact", { exact: true })).toBeVisible();
   await expect(page.getByText("Pay the hosting invoice")).toHaveCount(0);
 });
