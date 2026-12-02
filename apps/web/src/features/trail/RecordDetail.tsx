@@ -11,7 +11,7 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
   return (
     <div className="grid grid-cols-[120px_1fr] gap-3 py-2 text-sm">
       <dt className="text-muted">{label}</dt>
-      <dd className="min-w-0 break-words">{children}</dd>
+      <dd className="min-w-0 [overflow-wrap:anywhere]">{children}</dd>
     </div>
   );
 }
@@ -36,8 +36,8 @@ export function RecordDetail({ entry }: { entry: TrailEntry }) {
 
       {record && (
         <>
-          <h3 className="mt-6 text-xl font-semibold leading-snug tracking-tight">{record.intent}</h3>
-          <p className="mt-3 text-[15px] leading-relaxed">{record.reasoning}</p>
+          <h3 className="mt-6 text-xl font-semibold leading-snug tracking-tight [overflow-wrap:anywhere]">{record.intent}</h3>
+          <p className="mt-3 text-[15px] leading-relaxed [overflow-wrap:anywhere]">{record.reasoning}</p>
           <dl className="mt-5">
             <Field label="Action">
               {record.action.summary}
@@ -62,7 +62,7 @@ export function RecordDetail({ entry }: { entry: TrailEntry }) {
         <Field label="Envelope">
           <Hash value={anchor.hash} />
         </Field>
-        <Field label="Previous">{record?.prev ? <Hash value={record.prev} /> : <span className="text-muted">Genesis record</span>}</Field>
+        {record && <Field label="Previous">{record.prev ? <Hash value={record.prev} /> : <span className="text-muted">Genesis record</span>}</Field>}
         <Field label="Anchor tx">
           <Hash value={anchor.txHash} href={explorerTx(anchor.txHash)} />
         </Field>

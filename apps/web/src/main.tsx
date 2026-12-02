@@ -2,20 +2,17 @@ import React from "react";
 import { createRoot } from "react-dom/client";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 
-import { ConsoleLayout } from "./pages/ConsoleLayout";
-import { KeyringPage } from "./pages/KeyringPage";
 import { Landing } from "./pages/Landing";
-import { TrailPage } from "./pages/TrailPage";
 import "./styles.css";
 
 const router = createBrowserRouter([
   { path: "/", element: <Landing /> },
   {
     path: "/console",
-    element: <ConsoleLayout />,
+    lazy: async () => ({ Component: (await import("./pages/ConsoleLayout")).ConsoleLayout }),
     children: [
-      { index: true, element: <TrailPage /> },
-      { path: "keyring", element: <KeyringPage /> },
+      { index: true, lazy: async () => ({ Component: (await import("./pages/TrailPage")).TrailPage }) },
+      { path: "keyring", lazy: async () => ({ Component: (await import("./pages/KeyringPage")).KeyringPage }) },
     ],
   },
 ]);

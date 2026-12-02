@@ -1,5 +1,4 @@
-import { TESTNET } from "@blackbox/recorder/chain";
-import { vaultClient } from "@blackbox/recorder";
+import { TESTNET, vaultClient } from "@blackbox/recorder";
 
 export const network = TESTNET;
 export const DEMO_AGENT = import.meta.env.VITE_DEMO_AGENT ?? "";

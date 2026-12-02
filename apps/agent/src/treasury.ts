@@ -8,6 +8,7 @@ const INVOICE = 250_000n;
 const MODEL = "treasury-policy-v1";
 
 const qor = (uqor: bigint) => `${Number(uqor) / 1e6} QOR`;
+const short = (address: string) => `${address.slice(0, 10)}…${address.slice(-4)}`;
 
 export async function runTreasuryRound(args: { tx: TxClient; recorder: FlightRecorder; agent: string; payee: string }) {
   const balance = await getBalance(args.agent);
@@ -15,7 +16,7 @@ export async function runTreasuryRound(args: { tx: TxClient; recorder: FlightRec
 
   if (balance - INVOICE < RESERVE) {
     return args.recorder.record({
-      intent: `Pay the hosting invoice of ${qor(INVOICE)} to ${args.payee}`,
+      intent: `Pay the hosting invoice of ${qor(INVOICE)} to ${short(args.payee)}`,
       reasoning: `Balance is ${qor(balance)}. Paying would leave less than the ${qor(RESERVE)} reserve the policy requires, so the payment is deferred and the operator is alerted.`,
       inputs,
       action: { type: "hold", summary: "Deferred the invoice to protect the reserve" },
@@ -25,10 +26,10 @@ export async function runTreasuryRound(args: { tx: TxClient; recorder: FlightRec
 
   const payment = await args.tx.bankSend(args.payee, [{ denom: "uqor", amount: INVOICE.toString() }], { memo: "Hosting invoice" });
   return args.recorder.record({
-    intent: `Pay the hosting invoice of ${qor(INVOICE)} to ${args.payee}`,
+    intent: `Pay the hosting invoice of ${qor(INVOICE)} to ${short(args.payee)}`,
     reasoning: `Balance is ${qor(balance)}. After paying ${qor(INVOICE)} the treasury keeps ${qor(balance - INVOICE)}, above the ${qor(RESERVE)} reserve. The payee is on the approved vendor list, so the invoice is paid in full.`,
     inputs,
-    action: { type: "transfer", summary: `Paid ${qor(INVOICE)} to ${args.payee}`, txHash: payment.transactionHash },
+    action: { type: "transfer", summary: `Paid ${qor(INVOICE)} to ${short(args.payee)}`, txHash: payment.transactionHash },
     model: MODEL,
   });
 }

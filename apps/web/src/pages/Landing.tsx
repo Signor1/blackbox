@@ -1,5 +1,4 @@
-import type { Anchor } from "@blackbox/recorder";
-import { listAnchors } from "@blackbox/recorder/chain";
+import { listAnchors, type Anchor } from "@blackbox/recorder";
 import { ArrowRight } from "lucide-react";
 import { motion, type Variants } from "motion/react";
 import { useEffect, useState } from "react";

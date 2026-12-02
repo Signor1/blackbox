@@ -156,7 +156,7 @@ export function KeyringPage() {
             ].map(([label, ok]) => (
               <div key={label as string} className="flex items-center justify-between py-3">
                 <dt className="text-muted">{label}</dt>
-                <dd className={ok ? "font-semibold text-mint" : "text-muted"}>{status ? (ok ? "Registered" : "Not yet") : "—"}</dd>
+                <dd className={ok ? "font-semibold text-mint" : "text-muted"}>{status ? (ok ? (label === "Recipient card" ? "Published" : "Registered") : "Not yet") : "—"}</dd>
               </div>
             ))}
           </dl>

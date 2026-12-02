@@ -3,15 +3,13 @@ import {
   directSignerFromPrivateKey,
   ensurePqcRegistered,
   msg,
-  searchTxs,
   type QoreChainClient,
   type TxClient,
 } from "@qorechain/sdk";
 
 import type { Identity } from "./identity";
-import { decodeMemo, encodeMemo } from "./memo";
+import { encodeMemo } from "./memo";
 import { TESTNET, type Network } from "./network";
-import type { Anchor } from "./trail";
 
 const ML_KEM_1024 = 2;
 const KEY_FEE = { amount: [{ denom: "uqor", amount: "60000" }], gas: "600000" };
@@ -63,29 +61,4 @@ export async function anchorRecord(tx: TxClient, args: { agent: string; seq: num
   return result.transactionHash;
 }
 
-export async function listAnchors(agent: string, network: Network = TESTNET): Promise<Anchor[]> {
-  const client = readClient(network);
-  const anchors: Anchor[] = [];
-  for (let page = 1; page <= 10; page++) {
-    const res = await searchTxs(client.rest, { "message.sender": agent }, { page, limit: 100, orderBy: "asc" });
-    const txs = res.tx_responses ?? [];
-    for (const tx of txs) {
-      const anchor = tx ? toAnchor(tx as TxResponse) : null;
-      if (anchor) anchors.push(anchor);
-    }
-    if (txs.length < 100) break;
-  }
-  return anchors;
-}
-
-type TxResponse = { txhash?: string; height?: string; timestamp?: string; code?: number; tx?: unknown };
-
-function toAnchor(tx: TxResponse): Anchor | null {
-  if (tx.code) return null;
-  const memo = (tx.tx as { body?: { memo?: string } } | undefined)?.body?.memo ?? "";
-  const decoded = decodeMemo(memo);
-  if (!decoded || !tx.txhash) return null;
-  return { ...decoded, txHash: tx.txhash, height: Number(tx.height ?? 0), timestamp: tx.timestamp ?? "" };
-}
-
-export { TESTNET, resolveAuditor, type Network } from "./network";
+export { TESTNET, listAnchors, resolveAuditor, type Network } from "./network";

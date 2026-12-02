@@ -1,6 +1,6 @@
 import { verifyTrail, type TrailReport } from "@blackbox/recorder";
 import type { SealKeyPair } from "@qorechain/qoreseal";
-import { listAnchors } from "@blackbox/recorder/chain";
+import { listAnchors } from "@blackbox/recorder";
 import { useCallback, useState } from "react";
 
 import { network, vault } from "../../lib/config";
