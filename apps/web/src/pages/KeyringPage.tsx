@@ -131,7 +131,7 @@ export function KeyringPage() {
                     {qorex.installed ? "Connect QoreX" : "QoreX not detected"}
                   </Button>
                 )}
-                <span className="text-frost tabular-nums">Balance {status ? formatQor(status.balance) : "—"}</span>
+                <span className="text-frost tabular-nums">Balance {status ? formatQor(status.balance) : "loading"}</span>
               </div>
             )}
             {qorex.address && <p>Connected: <span className="font-mono text-[13px] text-frost">{qorex.address}</span></p>}
@@ -168,7 +168,7 @@ export function KeyringPage() {
             ].map(([label, ok]) => (
               <div key={label as string} className="flex items-center justify-between py-3">
                 <dt className="text-muted">{label}</dt>
-                <dd className={ok ? "font-semibold text-mint" : "text-muted"}>{status ? (ok ? (label === "Recipient card" ? "Published" : "Registered") : "Not yet") : "—"}</dd>
+                <dd className={ok ? "font-semibold text-mint" : "text-muted"}>{status ? (ok ? (label === "Recipient card" ? "Published" : "Registered") : "Not yet") : "Checking"}</dd>
               </div>
             ))}
           </dl>

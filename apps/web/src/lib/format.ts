@@ -5,10 +5,10 @@ export const shortAddress = (address: string) => `${address.slice(0, 10)}…${ad
 export const formatQor = (uqor: bigint) => `${(Number(uqor) / 1e6).toLocaleString("en-US", { maximumFractionDigits: 4 })} QOR`;
 
 export function formatTime(iso: string) {
-  if (!iso) return "—";
+  if (!iso) return "Unknown";
   const date = new Date(iso);
   return Number.isNaN(date.getTime())
-    ? "—"
+    ? "Unknown"
     : date.toLocaleString("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", second: "2-digit" });
 }
 

@@ -28,6 +28,6 @@ if (!container) throw new Error("Root element #root not found");
 createRoot(container).render(
   <React.StrictMode>
     <RouterProvider router={router} />
-    <Toaster theme="dark" position="bottom-right" toastOptions={{ style: { background: "#161e2e", border: "none", color: "#dce3ee", fontFamily: "Montserrat, sans-serif" } }} />
+    <Toaster theme="dark" position="bottom-right" toastOptions={{ style: { background: "#161e2e", border: "none", color: "#dce3ee", fontFamily: "Instrument Sans, sans-serif" } }} />
   </React.StrictMode>,
 );
