@@ -3,13 +3,22 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "main": "./src/index.ts",
-  "types": "./src/index.ts",
   "exports": {
-    ".": "./src/index.ts",
-    "./chain": "./src/chain.ts"
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./chain": {
+      "types": "./dist/chain.d.ts",
+      "import": "./dist/chain.js"
+    },
+    "./agent": {
+      "types": "./dist/agent.d.ts",
+      "import": "./dist/agent.js"
+    }
   },
   "scripts": {
+    "build": "tsup src/index.ts src/chain.ts src/agent.ts --format esm --dts --clean",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
@@ -22,8 +31,12 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
+    "tsup": "^9.0.0",
     "typescript": "5.6.3",
     "vite": "^7.3.8",
     "vitest": "^5.1.2"
-  }
+  },
+  "files": [
+    "dist"
+  ]
 }

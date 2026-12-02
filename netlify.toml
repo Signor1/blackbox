@@ -1,0 +1,16 @@
+[build]
+  base = "apps/web"
+  command = "pnpm --filter @blackbox/recorder build && pnpm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

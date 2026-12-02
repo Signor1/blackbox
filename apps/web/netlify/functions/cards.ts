@@ -1,4 +1,4 @@
-import { resolveAuditor } from "@blackbox/recorder/chain";
+import { resolveAuditor } from "@blackbox/recorder";
 import { getStore } from "@netlify/blobs";
 import type { Config, Context } from "@netlify/functions";
 

@@ -1,5 +1,3 @@
-import { resolveRecipient } from "@qorechain/qoreseal/network";
-import type { RecipientCard, SealRecipient } from "@qorechain/qoreseal";
 import {
   createClient,
   directSignerFromPrivateKey,
@@ -12,16 +10,8 @@ import {
 
 import type { Identity } from "./identity";
 import { decodeMemo, encodeMemo } from "./memo";
+import { TESTNET, type Network } from "./network";
 import type { Anchor } from "./trail";
-
-export const TESTNET = {
-  chainId: "qorechain-diana",
-  rest: "https://api-testnet.qore.host",
-  rpc: "https://rpc-testnet.qore.host",
-  explorer: "https://explore.qore.network/qorechain-diana",
-} as const;
-
-export type Network = { chainId: string; rest: string; rpc: string; explorer: string };
 
 const ML_KEM_1024 = 2;
 const KEY_FEE = { amount: [{ denom: "uqor", amount: "60000" }], gas: "600000" };
@@ -42,10 +32,15 @@ export async function getBalance(address: string, network: Network = TESTNET): P
   return BigInt(body.balance?.amount ?? "0");
 }
 
-export async function hasKemKey(address: string, network: Network = TESTNET): Promise<boolean> {
-  const res = await fetch(`${network.rest}/qorechain/pqc/v1/kem/${address}`);
-  return res.ok;
+async function isRegistered(path: string, network: Network): Promise<boolean> {
+  const res = await fetch(`${network.rest}${path}`);
+  if (!res.ok) return false;
+  return Boolean(((await res.json()) as { found?: boolean }).found);
 }
+
+export const hasKemKey = (address: string, network: Network = TESTNET) => isRegistered(`/qorechain/pqc/v1/kem/${address}`, network);
+
+export const hasPqcKey = (address: string, network: Network = TESTNET) => isRegistered(`/qorechain/pqc/v1/account/${address}`, network);
 
 export async function ensureKeys(tx: TxClient, identity: Identity, network: Network = TESTNET): Promise<{ registeredKem: boolean }> {
   await ensurePqcRegistered(tx, { pqcKeypair: identity.pqKey, rest: network.rest, fee: KEY_FEE });
@@ -93,5 +88,4 @@ function toAnchor(tx: TxResponse): Anchor | null {
   return { ...decoded, txHash: tx.txhash, height: Number(tx.height ?? 0), timestamp: tx.timestamp ?? "" };
 }
 
-export const resolveAuditor = (card: RecipientCard, network: Network = TESTNET): Promise<SealRecipient> =>
-  resolveRecipient({ rest: network.rest, chainId: network.chainId, address: card.address, card });
+export { TESTNET, resolveAuditor, type Network } from "./network";
