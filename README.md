@@ -12,7 +12,7 @@ Blackbox keeps the reasoning private and the history public:
 
 Records harvested today stay unreadable after Q-Day, and no classical key alone can forge or rewrite the trail.
 
-Category: **Encrypted Apps** · Live app: **https://blackbox-qorechain.netlify.app** · Demo video: _link on the project page_
+Category: **Encrypted Apps** · Live app: **https://blackbox-qorechain.netlify.app** · Demo video: **https://youtu.be/lt-sur6XoGc**
 
 ![The Blackbox console reading the demo agent's trail on testnet](docs/console.png)
 
