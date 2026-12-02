@@ -12,6 +12,9 @@ Blackbox was built in one day with an AI coding agent (Claude Code, model Claude
 4. **Test-first core, then live checks.** The recorder core was written with its unit tests, then exercised on testnet: key registration, a hybrid transfer (its `pqc_hybrid_verify status=verified` event was checked), sealing, anchoring and a CLI verification of the trail.
 5. **UI with a design system and a real browser.** The agent dealt an app-screen direction with a design skill, mapped the human's brand palette (Midnight, Frost, Mint, Montserrat) onto it, built the console, and drove it in Chrome through Playwright MCP, reading screenshots and fixing what it saw (overflowing addresses, a misleading "Genesis record" label).
 
+6. **Design research, then a second product pass.** The agent studied production references from a design archive (Novu, Diffusion Studio, Obsidian, Krea, Mage). The pattern it found: dev-infrastructure leaders lead with a large, real product window under a centred statement, then a bento grid of capabilities. It turned the hero into a live, decrypting trail and added filters, deep links, report export, an integrate page and a 404 page. Every change was checked with Playwright screenshots at 1440 and 390 px.
+7. **A security boundary held by the tooling.** When the agent tried to put a real auditor key into the frontend so visitors could decrypt the demo, its permission system blocked the change. It switched to a public demo auditor derived from the published BIP-39 test phrase, registered that auditor on chain and sealed new records to it. The human approved the change before it was deployed.
+
 ## What the AI generated
 
 - The `packages/recorder` library, the Netlify functions, the demo agent CLI, the React console and landing page.
