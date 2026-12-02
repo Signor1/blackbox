@@ -13,6 +13,7 @@ const router = createBrowserRouter([
     children: [
       { index: true, lazy: async () => ({ Component: (await import("./pages/TrailPage")).TrailPage }) },
       { path: "keyring", lazy: async () => ({ Component: (await import("./pages/KeyringPage")).KeyringPage }) },
+      { path: "integrate", lazy: async () => ({ Component: (await import("./pages/IntegratePage")).IntegratePage }) },
     ],
   },
 ]);

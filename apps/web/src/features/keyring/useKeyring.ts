@@ -2,7 +2,7 @@ import { issueRecipientCard, type Identity } from "@blackbox/recorder";
 import { connectSigner, ensureKeys } from "@blackbox/recorder/chain";
 import { useCallback, useEffect, useState } from "react";
 
-import { network, vault } from "../../lib/config";
+import { network, PUBLIC_DEMO_PHRASE, vault } from "../../lib/config";
 import { errorMessage } from "../../lib/format";
 import { forgetMnemonic, loadMnemonic, newMnemonic, saveMnemonic } from "./keyring-store";
 import { readKeyringStatus, type KeyringStatus } from "./status";
@@ -67,7 +67,10 @@ export function useKeyring() {
     setStatus(null);
   }, []);
 
-  return { identity, mnemonic, status, step, error, create: () => adopt(newMnemonic()), adopt, activate, refresh, forget };
+  const isDemo = mnemonic === PUBLIC_DEMO_PHRASE;
+  const useDemo = useCallback(() => adopt(PUBLIC_DEMO_PHRASE), [adopt]);
+
+  return { identity, mnemonic, status, step, error, isDemo, create: () => adopt(newMnemonic()), adopt, useDemo, activate, refresh, forget };
 }
 
 export type Keyring = ReturnType<typeof useKeyring>;

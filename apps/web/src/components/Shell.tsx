@@ -1,12 +1,13 @@
-import { BookOpen, KeyRound, ScrollText } from "lucide-react";
+import { BookOpen, Cable, KeyRound, ScrollText } from "lucide-react";
 import { NavLink } from "react-router-dom";
 
-import { network } from "../lib/config";
+import { network, REPO_URL } from "../lib/config";
 import { Wordmark } from "./Wordmark";
 
 const NAV = [
   { to: "/console", label: "Trail", icon: ScrollText, end: true },
   { to: "/console/keyring", label: "Keyring", icon: KeyRound, end: false },
+  { to: "/console/integrate", label: "Integrate", icon: Cable, end: false },
 ];
 
 export function Shell({ title, actions, children }: { title: string; actions?: React.ReactNode; children: React.ReactNode }) {
@@ -30,7 +31,7 @@ export function Shell({ title, actions, children }: { title: string; actions?: R
             </NavLink>
           ))}
           <a
-            href="https://github.com/Signor1/blackbox"
+            href={REPO_URL}
             target="_blank"
             rel="noreferrer"
             className="hidden h-9 items-center gap-2.5 rounded-lg px-3 text-sm font-medium text-muted transition-colors hover:text-frost md:flex"

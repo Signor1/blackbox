@@ -11,14 +11,15 @@ test("landing explains the product and shows the live tape", async ({ page }) =>
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Every agent decision, on the record.");
   await expect(page.getByText(/sealed [0-9a-f]{14}/).first()).toBeVisible();
-  await page.getByRole("link", { name: "Audit the demo agent" }).click();
-  await expect(page).toHaveURL(/\/console$/);
+  await page.getByRole("link", { name: "Audit the demo agent" }).first().click();
+  await expect(page).toHaveURL(/\/console\?auditor=demo/);
 });
 
 test("without a keyring the trail is verified against the chain but stays sealed", async ({ page }) => {
   await page.goto("/console");
   await page.getByLabel("Agent address").fill(agent.address);
   await page.getByRole("button", { name: "Open trail" }).click();
+  await expect(page).toHaveURL(new RegExp(`agent=${agent.address}`));
   await expect(page.getByText("Sealed", { exact: true }).first()).toBeVisible();
   await expect(page.getByText("Intact")).toBeVisible();
   await expect(page.getByText("Pay the hosting invoice")).toHaveCount(0);
@@ -42,6 +43,20 @@ test("an auditor keyring decrypts the trail and catches a rewritten record", asy
   await expect(table.getByText("Tampered")).toBeVisible();
   await expect(page.getByText("1 problem")).toBeVisible();
   await expect(page.getByText("The stored record does not match the hash anchored on chain")).toBeVisible();
+});
+
+test("one click opens the trail as the public demo auditor and deep-links a decision", async ({ page }) => {
+  await page.goto(`/console?agent=${agent.address}`);
+  await page.getByRole("button", { name: "Use demo auditor" }).click();
+  await expect(page.getByText("You are reading as the public demo auditor")).toBeVisible();
+  await expect(page.getByRole("table").getByText("Verified")).toHaveCount(2);
+  await page.getByRole("button", { name: "Previous decision" }).click();
+  await expect(page).toHaveURL(/seq=0/);
+  await expect(page.getByText("Paying keeps the 5 QOR reserve")).toBeVisible();
+  const download = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Export audit report" }).click();
+  const report = JSON.parse(await (await (await download).createReadStream()).toArray().then((c) => Buffer.concat(c).toString()));
+  expect(report).toMatchObject({ kind: "blackbox-audit-report", intact: true, decisions: 2, verified: 2 });
 });
 
 test("a new keyring can be created and funded through QoreX", async ({ page }) => {

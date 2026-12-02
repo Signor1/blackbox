@@ -61,6 +61,11 @@ export function KeyringPage() {
             </p>
             {identity ? (
               <div className="space-y-3">
+                {keyring.isDemo && (
+                  <p className="rounded-xl bg-mint/10 px-3 py-2 text-frost">
+                    This is the public demo auditor. Its phrase is the published BIP-39 test vector, so never send it value or seal anything private to it.
+                  </p>
+                )}
                 <p className="text-frost">
                   Account <Hash value={identity.address} href={explorerAccount(identity.address)} size={10} />
                 </p>
@@ -80,7 +85,12 @@ export function KeyringPage() {
               </div>
             ) : (
               <div className="space-y-3">
-                <Button onClick={keyring.create}>Create a new keyring</Button>
+                <div className="flex flex-wrap gap-2">
+                  <Button onClick={keyring.create}>Create a new keyring</Button>
+                  <Button variant="secondary" onClick={keyring.useDemo}>
+                    Use the public demo auditor
+                  </Button>
+                </div>
                 <form
                   className="flex flex-col gap-2 sm:flex-row"
                   onSubmit={(e) => {

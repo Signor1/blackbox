@@ -1,4 +1,5 @@
 import type { TrailEntry } from "@blackbox/recorder";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { motion } from "motion/react";
 
 import { Hash } from "../../components/Hash";
@@ -16,7 +17,7 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
   );
 }
 
-export function RecordDetail({ entry }: { entry: TrailEntry }) {
+export function RecordDetail({ entry, onPrevious, onNext }: { entry: TrailEntry; onPrevious?: () => void; onNext?: () => void }) {
   const meta = STATUS_META[entry.status];
   const { record, anchor } = entry;
   return (
@@ -29,7 +30,15 @@ export function RecordDetail({ entry }: { entry: TrailEntry }) {
       aria-live="polite"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-base font-semibold">Decision {anchor.seq}</h2>
+        <div className="flex items-center gap-1">
+          <button type="button" onClick={onPrevious} disabled={!onPrevious} aria-label="Previous decision" className="grid size-8 place-items-center rounded-full text-muted transition-colors hover:bg-edge hover:text-frost disabled:opacity-30">
+            <ChevronLeft className="size-4" />
+          </button>
+          <h2 className="px-1 text-base font-semibold tabular-nums">Decision {anchor.seq}</h2>
+          <button type="button" onClick={onNext} disabled={!onNext} aria-label="Next decision" className="grid size-8 place-items-center rounded-full text-muted transition-colors hover:bg-edge hover:text-frost disabled:opacity-30">
+            <ChevronRight className="size-4" />
+          </button>
+        </div>
         <StatusPill tone={meta.tone}>{meta.label}</StatusPill>
       </div>
       <p className={`mt-2 text-sm leading-relaxed ${meta.tone === "bad" ? "text-danger" : "text-muted"}`}>{entry.issue ?? meta.meaning}</p>
