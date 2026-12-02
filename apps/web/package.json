@@ -1,9 +1,10 @@
 {
   "name": "@blackbox/web",
+  "description": "Blackbox landing page, auditor console, docs and sealed store functions.",
+  "license": "Apache-2.0",
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "A minimal Vite + React + TypeScript QoreChain dApp using @qorechain/sdk to read balances and tokenomics.",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build && pnpm run build:functions",

@@ -1,5 +1,7 @@
 {
   "name": "blackbox",
+  "description": "Blackbox: a post-quantum flight recorder for AI agents on QoreChain.",
+  "license": "Apache-2.0",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@10.28.2",
