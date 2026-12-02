@@ -107,7 +107,7 @@ export function KeyringPage() {
                     aria-label="Recovery phrase"
                     autoComplete="off"
                     spellCheck={false}
-                    className="h-10 flex-1 rounded-full bg-raised px-4 text-frost placeholder:text-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-mint"
+                    className="h-10 flex-1 rounded-md bg-raised px-4 text-frost placeholder:text-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-mint"
                   />
                   <Button type="submit" variant="secondary">
                     Import

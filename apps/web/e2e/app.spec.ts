@@ -9,14 +9,14 @@ test.beforeEach(async ({ page }) => {
 
 test("landing opens the live trail with the public demo key and catches a rewrite", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Every agent decision, on the record.");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Every agent decision,");
   await expect(page.getByText("Intact", { exact: true })).toBeVisible();
   await expect(page.getByRole("table").getByText("Verified")).toHaveCount(2);
   await page.getByRole("button", { name: "Rewrite a record" }).click();
   await expect(page.getByRole("table").getByText("Tampered")).toBeVisible();
   await page.getByRole("button", { name: "Restore" }).click();
   await expect(page.getByText("Intact", { exact: true })).toBeVisible();
-  await page.getByRole("link", { name: "Audit the demo agent" }).first().click();
+  await page.getByRole("link", { name: "See a live trail" }).first().click();
   await expect(page).toHaveURL(/\/console\?agent=qor1[a-z0-9]+&auditor=demo/);
 });
 

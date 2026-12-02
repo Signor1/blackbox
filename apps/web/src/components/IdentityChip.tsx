@@ -10,7 +10,7 @@ export function IdentityChip() {
   return (
     <Link
       to="/console/keyring"
-      className="inline-flex h-10 items-center gap-2 rounded-full bg-raised px-4 text-sm font-medium transition-colors hover:bg-edge"
+      className="inline-flex h-10 items-center gap-2 rounded-md bg-raised px-4 text-sm font-medium transition-colors hover:bg-edge"
       aria-label={address ? `Reading as ${address}` : "Set up an auditor keyring"}
     >
       <KeyRound className={`size-4 ${address ? "text-mint" : "text-muted"}`} aria-hidden />

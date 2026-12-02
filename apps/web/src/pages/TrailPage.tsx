@@ -89,7 +89,7 @@ export function TrailPage() {
             onChange={(e) => setDraft(e.target.value)}
             placeholder="Agent address, qor1…"
             spellCheck={false}
-            className="h-10 w-full rounded-full bg-raised pl-10 pr-4 font-mono text-[13px] text-frost placeholder:font-sans placeholder:text-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-mint"
+            className="h-10 w-full rounded-md bg-raised pl-10 pr-4 font-mono text-[13px] text-frost placeholder:font-sans placeholder:text-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-mint"
           />
         </label>
         <Button type="submit" disabled={loading}>
@@ -166,7 +166,7 @@ function KeyBanner() {
         <Button variant="secondary" className="h-9" onClick={keyring.useDemo}>
           Use demo auditor
         </Button>
-        <Link to="/console/keyring" className="inline-flex h-9 items-center rounded-full px-4 font-semibold text-mint hover:underline">
+        <Link to="/console/keyring" className="inline-flex h-9 items-center rounded-md px-4 font-semibold text-mint hover:underline">
           Set up mine
         </Link>
       </div>

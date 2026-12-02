@@ -57,7 +57,7 @@ export function TrailTable({ entries, selected, onSelect }: { entries: TrailEntr
               <td className="py-3.5 pl-2 font-mono text-[13px] text-muted tabular-nums">{entry.anchor.seq}</td>
               <td className="truncate py-3.5 pr-4">
                 <button type="button" onClick={() => onSelect(entry.anchor.seq)} className="max-w-full truncate text-left font-medium" aria-pressed={active}>
-                  {entry.record?.intent ?? <span className="font-mono text-[13px] text-muted">{shortHash(entry.anchor.hash, 12)}</span>}
+                  {entry.record ? entry.record.intent.replace(/ to qor1\S+$/, "") : <span className="font-mono text-[13px] text-muted">{shortHash(entry.anchor.hash, 12)}</span>}
                 </button>
               </td>
               <td className="hidden py-3.5 text-sm lg:table-cell">
