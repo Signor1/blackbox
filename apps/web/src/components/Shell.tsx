@@ -20,6 +20,7 @@ export function Shell({ title, actions, children }: { title: string; actions?: R
               key={to}
               to={to}
               end={end}
+              aria-label={label}
               className={({ isActive }) =>
                 `flex h-9 items-center gap-2.5 rounded-lg px-3 text-sm font-medium transition-colors ${isActive ? "bg-raised text-frost" : "text-muted hover:text-frost"}`
               }

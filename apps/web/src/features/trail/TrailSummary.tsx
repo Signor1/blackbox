@@ -16,7 +16,7 @@ export function TrailSummary({ report }: { report: TrailReport }) {
       {cells.map((cell) => (
         <div key={cell.label} className="rounded-xl bg-raised/60 px-4 py-3.5">
           <dt className="text-sm font-medium text-muted">{cell.label}</dt>
-          <dd className={`mt-1 text-2xl font-semibold tabular-nums tracking-tight ${cell.tone ?? ""}`}>
+          <dd className={`mt-1 text-xl font-semibold tabular-nums tracking-tight sm:text-2xl ${cell.tone ?? ""}`}>
             {cell.value}
             {cell.sub && <span className="mt-0.5 block text-sm font-medium text-muted">{cell.sub}</span>}
           </dd>
