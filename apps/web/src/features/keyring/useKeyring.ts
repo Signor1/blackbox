@@ -1,6 +1,7 @@
 import { issueRecipientCard, type Identity } from "@blackbox/recorder";
 import { connectSigner, ensureKeys } from "@blackbox/recorder/chain";
 import { useCallback, useEffect, useState } from "react";
+import { toast } from "sonner";
 
 import { network, PUBLIC_DEMO_PHRASE, vault } from "../../lib/config";
 import { errorMessage } from "../../lib/format";
@@ -52,8 +53,10 @@ export function useKeyring() {
       await ensureKeys(await connectSigner(identity, network), identity, network);
       setStep("publishing");
       await vault.putCard(issueRecipientCard(identity, network.chainId));
+      toast.success("Keys registered on QoreChain", { description: "Agents can now seal records to you." });
     } catch (err) {
       setError(errorMessage(err));
+      toast.error("Key registration failed", { description: errorMessage(err) });
     } finally {
       setStep("idle");
       await refresh();

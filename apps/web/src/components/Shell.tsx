@@ -2,6 +2,7 @@ import { BookOpen, Cable, KeyRound, ScrollText } from "lucide-react";
 import { NavLink } from "react-router-dom";
 
 import { network, REPO_URL } from "../lib/config";
+import { IdentityChip } from "./IdentityChip";
 import { Wordmark } from "./Wordmark";
 
 const NAV = [
@@ -49,7 +50,10 @@ export function Shell({ title, actions, children }: { title: string; actions?: R
       <div className="flex min-w-0 flex-col md:h-dvh md:pb-2 md:pr-2">
         <header className="flex h-14 shrink-0 items-center justify-between gap-4 px-4 md:px-2">
           <h1 className="text-lg font-semibold tracking-tight">{title}</h1>
-          <div className="flex items-center gap-2">{actions}</div>
+          <div className="flex items-center gap-2">
+            {actions}
+            <IdentityChip />
+          </div>
         </header>
         <main className="min-h-0 flex-1 overflow-auto bg-sheet p-4 md:rounded-2xl md:border md:border-edge md:p-6">{children}</main>
       </div>

@@ -1,5 +1,6 @@
 import { Check, Copy } from "lucide-react";
 import { useState } from "react";
+import { toast } from "sonner";
 
 import { shortHash } from "../lib/format";
 
@@ -8,6 +9,7 @@ export function Hash({ value, href, size = 8 }: { value: string; href?: string; 
   const copy = async () => {
     await navigator.clipboard.writeText(value).catch(() => undefined);
     setCopied(true);
+    toast.success("Copied to clipboard");
     window.setTimeout(() => setCopied(false), 1200);
   };
   const text = <span className="font-mono text-[13px]">{shortHash(value, size)}</span>;

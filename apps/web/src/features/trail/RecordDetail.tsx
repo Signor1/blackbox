@@ -70,6 +70,19 @@ export function RecordDetail({ entry, onPrevious, onNext }: { entry: TrailEntry;
         </>
       )}
 
+      <ol className="mt-6 grid grid-cols-3 gap-1.5 text-xs" aria-label="Chain of custody">
+        {[
+          ["Previous record", record ? (record.prev ? `${record.prev.slice(0, 8)}…` : "Genesis") : "Sealed"],
+          ["This record", `${anchor.hash.slice(0, 8)}…`],
+          ["Anchored", `block ${anchor.height.toLocaleString("en-US")}`],
+        ].map(([label, value], i) => (
+          <li key={label} className={`rounded-xl px-3 py-2.5 ${i === 1 ? (meta.tone === "bad" ? "bg-danger/15" : "bg-mint/10") : "bg-midnight/60"}`}>
+            <span className="block text-muted">{label}</span>
+            <span className="mt-0.5 block truncate font-mono text-[12px] text-frost">{value}</span>
+          </li>
+        ))}
+      </ol>
+
       <dl className="mt-5 border-t border-edge pt-3">
         <Field label="Envelope">
           <Hash value={anchor.hash} />

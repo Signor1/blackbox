@@ -1,9 +1,12 @@
 import { Download, KeyRound, RefreshCw, Search } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import { toast } from "sonner";
 
 import { Button } from "../components/Button";
 import { Shell } from "../components/Shell";
+import { TrailSkeleton } from "../components/Skeleton";
+import { FilterTabs, matchesFilter, type TrailFilter } from "../features/trail/FilterTabs";
 import { buildAuditReport, downloadJson } from "../features/trail/report";
 import { RecordDetail } from "../features/trail/RecordDetail";
 import { TrailSummary } from "../features/trail/TrailSummary";
@@ -23,18 +26,22 @@ export function TrailPage() {
   const selected = params.has("seq") ? Number(params.get("seq")) : null;
   const [draft, setDraft] = useState(agent);
   const [tampered, setTampered] = useState<number | null>(null);
+  const [filter, setFilter] = useState<TrailFilter>("all");
   const keys = keyring.identity?.sealKeys;
 
   useEffect(() => {
     if (params.get("auditor") === "demo" && !keyring.identity) keyring.useDemo();
   }, [params, keyring]);
 
+  const waitingForDemoKey = params.get("auditor") === "demo" && !keys;
+
   useEffect(() => {
     setDraft(agent);
-    if (ADDRESS.test(agent)) void load(agent, keys, tampered);
-  }, [agent, keys, tampered, load]);
+    if (ADDRESS.test(agent) && !waitingForDemoKey) void load(agent, keys, tampered);
+  }, [agent, keys, tampered, load, waitingForDemoKey]);
 
-  const entries = useMemo(() => report?.entries ?? [], [report]);
+  const allEntries = useMemo(() => report?.entries ?? [], [report]);
+  const entries = useMemo(() => allEntries.filter((e) => matchesFilter(e, filter)), [allEntries, filter]);
   const current = entries.find((e) => e.anchor.seq === selected) ?? entries.at(-1) ?? null;
   const index = current ? entries.indexOf(current) : -1;
 
@@ -52,7 +59,9 @@ export function TrailPage() {
   };
 
   const exportReport = () => {
-    if (report) downloadJson(`blackbox-audit-${agent.slice(0, 12)}.json`, buildAuditReport(agent, keyring.identity?.address ?? null, report));
+    if (!report) return;
+    downloadJson(`blackbox-audit-${agent.slice(0, 12)}.json`, buildAuditReport(agent, keyring.identity?.address ?? null, report));
+    toast.success("Audit report exported", { description: `${report.entries.length} decisions, ${report.intact ? "trail intact" : "problems found"}` });
   };
 
   return (
@@ -94,7 +103,7 @@ export function TrailPage() {
       {report && (
         <div className="mt-6 space-y-6">
           <TrailSummary report={report} />
-          {entries.length === 0 ? (
+          {allEntries.length === 0 ? (
             <div className="rounded-2xl bg-raised/40 px-6 py-14 text-center">
               <p className="text-base font-semibold">No decisions anchored yet</p>
               <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted">
@@ -107,6 +116,8 @@ export function TrailPage() {
           ) : (
             <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_440px]">
               <section aria-label="Decisions">
+                <FilterTabs entries={allEntries} value={filter} onChange={setFilter} />
+                {entries.length === 0 && <p className="py-10 text-center text-sm text-muted">No decisions match this filter.</p>}
                 <TrailTable entries={entries} selected={current?.anchor.seq ?? null} onSelect={(seq) => update({ seq: String(seq) })} />
                 <label className="mt-5 flex items-start gap-3 text-sm leading-relaxed text-muted">
                   <input
@@ -129,7 +140,7 @@ export function TrailPage() {
           )}
         </div>
       )}
-      {!report && loading && <p className="py-16 text-center text-muted">Reading anchors from qorechain-diana…</p>}
+      {!report && loading && <TrailSkeleton />}
     </Shell>
   );
 }

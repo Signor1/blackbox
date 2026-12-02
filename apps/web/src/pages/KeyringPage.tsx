@@ -1,5 +1,6 @@
 import { CheckCircle2, Circle, Eye, EyeOff, Loader2 } from "lucide-react";
 import { useState } from "react";
+import { toast } from "sonner";
 
 import { Button } from "../components/Button";
 import { Hash } from "../components/Hash";
@@ -42,6 +43,7 @@ export function KeyringPage() {
     setFundError(null);
     try {
       setFundTx(await sendWithQorex({ from: qorex.address, to: identity.address, uqor: FUNDING, memo: "Fund Blackbox auditor keyring" }));
+      toast.success("Funding sent with QoreX", { description: "Signed with ML-DSA-87. The balance updates in a few seconds." });
       window.setTimeout(() => void keyring.refresh(), 6000);
     } catch (err) {
       setFundError(errorMessage(err));
