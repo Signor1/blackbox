@@ -98,7 +98,7 @@ export AGENT_MNEMONIC="<24 words of a funded testnet account>"
 export VAULT_URL=http://localhost:8888 PAYEE=<qor1 payee> AUDITORS=<qor1 auditor,...>
 pnpm agent address          # fund this address from QoreX or the faucet
 pnpm agent setup            # registers ML-DSA-87 + ML-KEM-1024 keys, publishes the agent's card
-ROUNDS=3 pnpm agent run     # pays/holds, seals, stores and anchors each decision
+pnpm agent run              # settles an invoice queue: pays or holds, seals, stores and anchors each decision
 AGENT_MNEMONIC="<auditor phrase>" pnpm agent verify <agent qor1>   # CLI audit of a trail
 ```
 

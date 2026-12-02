@@ -1,13 +1,15 @@
 import { resolveAuditor } from "@blackbox/recorder";
 import { getStore } from "@netlify/blobs";
-import type { Config, Context } from "@netlify/functions";
 
 import { blobStore } from "../../server/blob-store";
 import { handleCard } from "../../server/vault";
 
-export default (req: Request, context: Context) =>
-  handleCard(req, context.params.address ?? "", blobStore(getStore("cards")), async (card) => {
+const resourceKey = (url: string) => {
+  const { pathname, searchParams } = new URL(url);
+  return searchParams.get("key") ?? pathname.split("/").filter(Boolean).pop() ?? "";
+};
+
+export default (req: Request) =>
+  handleCard(req, resourceKey(req.url), blobStore(getStore("cards")), async (card) => {
     await resolveAuditor(card);
   });
-
-export const config: Config = { path: "/api/cards/:address" };

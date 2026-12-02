@@ -1,9 +1,11 @@
 import { getStore } from "@netlify/blobs";
-import type { Config, Context } from "@netlify/functions";
 
 import { blobStore } from "../../server/blob-store";
 import { handleEnvelope } from "../../server/vault";
 
-export default (req: Request, context: Context) => handleEnvelope(req, context.params.hash ?? "", blobStore(getStore("envelopes")));
+const resourceKey = (url: string) => {
+  const { pathname, searchParams } = new URL(url);
+  return searchParams.get("key") ?? pathname.split("/").filter(Boolean).pop() ?? "";
+};
 
-export const config: Config = { path: "/api/envelopes/:hash" };
+export default (req: Request) => handleEnvelope(req, resourceKey(req.url), blobStore(getStore("envelopes")));

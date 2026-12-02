@@ -2,13 +2,20 @@
   base = "apps/web"
   command = "pnpm --filter @blackbox/recorder build && pnpm run build"
   publish = "dist"
-  functions = "netlify/functions"
+  functions = "dist-functions"
 
 [build.environment]
   NODE_VERSION = "22"
 
-[functions]
-  node_bundler = "esbuild"
+[[redirects]]
+  from = "/api/envelopes/*"
+  to = "/.netlify/functions/envelopes?key=:splat"
+  status = 200
+
+[[redirects]]
+  from = "/api/cards/*"
+  to = "/.netlify/functions/cards?key=:splat"
+  status = 200
 
 [[redirects]]
   from = "/*"

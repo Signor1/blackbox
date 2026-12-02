@@ -3,7 +3,7 @@ import { connectSigner, ensureKeys, getBalance, listAnchors, TESTNET } from "@bl
 import { deriveIdentity, issueRecipientCard, vaultClient, verifyTrail } from "@blackbox/recorder";
 
 import { loadConfig } from "./config";
-import { runTreasuryRound } from "./treasury";
+import { INVOICES, settleInvoice } from "./treasury";
 
 const commands: Record<string, () => Promise<void>> = {
   async address() {
@@ -33,9 +33,8 @@ const commands: Record<string, () => Promise<void>> = {
     const identity = deriveIdentity(config.mnemonic);
     const tx = await connectSigner(identity);
     const recorder = await createFlightRecorder({ identity, tx, vault: vaultClient(config.vaultUrl), auditors: config.auditors });
-    const rounds = Number(process.env.ROUNDS ?? 1);
-    for (let i = 0; i < rounds; i++) {
-      const { record, envelopeHash, anchorTx } = await runTreasuryRound({ tx, recorder, agent: identity.address, payee: config.payee });
+    for (const invoice of INVOICES) {
+      const { record, envelopeHash, anchorTx } = await settleInvoice({ tx, recorder, agent: identity.address, payee: config.payee, invoice });
       console.log(`#${record.seq} ${record.action.type}: ${record.action.summary}`);
       console.log(`   sealed ${envelopeHash}  anchored ${TESTNET.explorer}/tx/${anchorTx}`);
     }
