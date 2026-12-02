@@ -58,8 +58,26 @@ The auditor flow in the console:
 - **Auditor console.** Trail view with integrity summary, status filters (verified, sealed, problems), action column, record detail with the chain of custody, previous and next navigation, shareable deep links (`/console?agent=…&seq=…`) and a one-click tamper simulation.
 - **Audit report export.** The verified trail as a JSON evidence file (`blackbox-audit-report` v1) with every record, status, envelope hash and anchor transaction.
 - **Auditor keyring.** Create or import a phrase, fund it from QoreX (hybrid `MsgSend` through `window.qorex.native.signAndBroadcast`), register ML-DSA-87 and ML-KEM-1024 keys and publish a recipient card, with live on-chain status.
-- **Integrate page.** Install steps, the one-call recorder API and the CLI.
+- **Docs** at `/docs`: quickstart, concepts (records, sealing, anchors, verification), guides, library and HTTP API reference and the security model, with syntax-highlighted examples.
 - **Recipient-scoped access, visible on chain.** Decisions 0–2 of the demo trail were sealed before the public demo auditor existed, so the console shows them as sealed for that key while still verifying their place in the hash chain.
+
+## Business model and market fit
+
+**Who pays.** Companies that let AI agents move money: treasury and DAO agents, trading and DCA agents, payment agents, and regulated firms. They need a record of what the agent did and why that an auditor can trust, and they can't publish the reasoning.
+
+**Why now.** Agents already sign transactions. Regulators already ask for logs: the EU AI Act requires automatic, tamper-resistant record-keeping for high-risk AI systems (Article 12). Plain logs on the operator's server don't meet that bar, and anything encrypted today with classical keys can be read after Q-Day.
+
+**Pricing** (also on the landing page):
+
+| Plan | Price | For |
+| --- | --- | --- |
+| Open source | Free | Builders and testnet agents. Run your own store, pay only QoreChain fees. |
+| Team | $49 per agent per month | Hosted store replicated in two regions, unlimited auditor seats, alerts when a trail breaks, signed reports kept seven years. |
+| Regulated | Custom | Store in your own cloud, read keys and a portal for your regulator, EU AI Act mapping, SIEM export, SLA. |
+
+Pricing is per agent, never per record, so recording every decision is never a cost decision.
+
+**Why it matters for QoreChain.** Every recorded decision is a hybrid-signed QoreChain transaction, and every auditor registers ML-DSA-87 and ML-KEM-1024 keys on chain. Blackbox turns AI agent activity into steady, organic use of the chain's post-quantum features: 1,000 agents at 100 decisions a day would be 100,000 post-quantum transactions a day.
 
 ## Repository
 

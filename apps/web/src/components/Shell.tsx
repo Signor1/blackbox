@@ -8,7 +8,7 @@ import { Wordmark } from "./Wordmark";
 const NAV = [
   { to: "/console", label: "Trail", icon: ScrollText, end: true },
   { to: "/console/keyring", label: "Keyring", icon: KeyRound, end: false },
-  { to: "/console/integrate", label: "Integrate", icon: Cable, end: false },
+  { to: "/docs", label: "Docs", icon: Cable, end: false },
 ];
 
 export function Shell({ title, actions, children }: { title: string; actions?: React.ReactNode; children: React.ReactNode }) {

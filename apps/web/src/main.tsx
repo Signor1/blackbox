@@ -1,6 +1,6 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
-import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import { createBrowserRouter, Navigate, RouterProvider } from "react-router-dom";
 import { Toaster } from "sonner";
 
 import { Landing } from "./pages/Landing";
@@ -9,6 +9,7 @@ import "./styles.css";
 
 const router = createBrowserRouter([
   { path: "/", element: <Landing /> },
+  { path: "/docs", lazy: async () => ({ Component: (await import("./pages/DocsPage")).DocsPage }) },
   { path: "*", element: <NotFound /> },
   {
     path: "/console",
@@ -16,7 +17,7 @@ const router = createBrowserRouter([
     children: [
       { index: true, lazy: async () => ({ Component: (await import("./pages/TrailPage")).TrailPage }) },
       { path: "keyring", lazy: async () => ({ Component: (await import("./pages/KeyringPage")).KeyringPage }) },
-      { path: "integrate", lazy: async () => ({ Component: (await import("./pages/IntegratePage")).IntegratePage }) },
+      { path: "integrate", element: <Navigate to="/docs#add-to-agent" replace /> },
     ],
   },
 ]);

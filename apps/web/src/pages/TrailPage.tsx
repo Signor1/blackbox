@@ -108,7 +108,7 @@ export function TrailPage() {
               <p className="text-base font-semibold">No decisions anchored yet</p>
               <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted">
                 When {shortAddress(agent)} records its first decision, it appears here within a block.{" "}
-                <Link to="/console/integrate" className="font-semibold text-mint hover:underline">
+                <Link to="/docs#add-to-agent" className="font-semibold text-mint hover:underline">
                   Connect an agent
                 </Link>
               </p>
